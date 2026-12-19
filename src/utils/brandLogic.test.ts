@@ -152,7 +152,6 @@ describe('André Lima Tattoo Linktree Domain Logic', () => {
     const publicDir = path.resolve(process.cwd(), 'public');
     const pathsToCheck: string[] = [
       BRAND_PROFILE.heroPortraitUrl,
-      BRAND_PROFILE.goldLogoUrl,
       BRAND_PROFILE.profileAvatarUrl,
       BRAND_PROFILE.awardPhotoUrl,
       BRAND_PROFILE.sessionPhotoUrl,

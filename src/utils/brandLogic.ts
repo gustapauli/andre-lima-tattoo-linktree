@@ -155,7 +155,6 @@ export const BRAND_PROFILE = {
   reviewsCount: 72,
   reviewsSummaryLabel: '72 avaliações verificadas no Google',
   heroPortraitUrl: '/images/andre-lima-portrait.jpg',
-  goldLogoUrl: '/images/logo-andre-lima-gold.png',
   profileAvatarUrl: '/images/logo-perfil-andre.jpg',
   awardPhotoUrl: '/images/premio-melhores-2026.jpg',
   sessionPhotoUrl: '/images/sessao-pb-estudio.jpg',

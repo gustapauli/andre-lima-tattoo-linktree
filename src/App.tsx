@@ -158,7 +158,7 @@ export default function App() {
       <div className="min-h-screen bg-[#090808] text-[#F6F2EC] flex justify-center">
         <div className="w-full max-w-[436px] atelier-shell min-h-screen pb-8 sm:border-x sm:border-[#E0A88C]/[0.08]">
           {/* 1. 3D LAYERED DARK-STUDIO PORTRAIT HERO */}
-          <HeroStage3D onOpenAwardGuide={() => setActiveGuideModal('studio')} />
+          <HeroStage3D />
 
           {/* 2. SCULPTED 3D TILT 2x2 HARDWARE ACTION DOCK */}
           <section

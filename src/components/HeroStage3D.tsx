@@ -1,16 +1,12 @@
 import React, { useEffect, useRef } from 'react';
-import { Award, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { BRAND_PROFILE } from '../utils/brandLogic';
 import { ResilientImage } from './ResilientImage';
 
-interface HeroStage3DProps {
-  onOpenAwardGuide?: () => void;
-}
-
-export function HeroStage3D({ onOpenAwardGuide }: HeroStage3DProps) {
+export function HeroStage3D() {
   const stageRef = useRef<HTMLDivElement>(null);
   const portraitLayerRef = useRef<HTMLDivElement>(null);
-  const emblemLayerRef = useRef<HTMLDivElement>(null);
+  const identityLayerRef = useRef<HTMLDivElement>(null);
   const rimLayerRef = useRef<HTMLDivElement>(null);
 
   const targetRef = useRef({ rx: 0, ry: 0, px: 0, py: 0 });
@@ -37,7 +33,6 @@ export function HeroStage3D({ onOpenAwardGuide }: HeroStage3DProps) {
       const cur = currentRef.current;
       const tgt = targetRef.current;
 
-      // Smooth damped lerp (zero overshoot, Premium personality)
       cur.rx += (tgt.rx - cur.rx) * 0.1;
       cur.ry += (tgt.ry - cur.ry) * 0.1;
       cur.px += (tgt.px - cur.px) * 0.1;
@@ -50,11 +45,11 @@ export function HeroStage3D({ onOpenAwardGuide }: HeroStage3DProps) {
       }
 
       if (portraitLayerRef.current) {
-        portraitLayerRef.current.style.transform = `perspective(1000px) rotateX(${cur.rx * 0.65}deg) rotateY(${cur.ry * 0.65}deg) translate3d(${cur.px * 5}px, ${cur.py * 4 + scrollShift * 0.16}px, 0) scale(1.03)`;
+        portraitLayerRef.current.style.transform = `perspective(1050px) rotateX(${cur.rx * 0.55}deg) rotateY(${cur.ry * 0.55}deg) translate3d(${cur.px * 4.5}px, ${cur.py * 3.5 + scrollShift * 0.14}px, 0) scale(1.02)`;
       }
 
-      if (emblemLayerRef.current) {
-        emblemLayerRef.current.style.transform = `perspective(1000px) rotateX(${cur.rx * 1.15}deg) rotateY(${cur.ry * 1.15}deg) translate3d(${-cur.px * 7}px, ${-cur.py * 5 - scrollShift * 0.05}px, 24px)`;
+      if (identityLayerRef.current) {
+        identityLayerRef.current.style.transform = `perspective(1050px) rotateX(${cur.rx * 0.7}deg) rotateY(${cur.ry * 0.7}deg) translate3d(${-cur.px * 4}px, ${-cur.py * 3 - scrollShift * 0.04}px, 16px)`;
       }
 
       rafId = requestAnimationFrame(tick);
@@ -89,8 +84,8 @@ export function HeroStage3D({ onOpenAwardGuide }: HeroStage3DProps) {
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
     targetRef.current = {
-      rx: -ny * 7,
-      ry: nx * 9,
+      rx: -ny * 6,
+      ry: nx * 8,
       px: nx,
       py: ny,
     };
@@ -107,30 +102,30 @@ export function HeroStage3D({ onOpenAwardGuide }: HeroStage3DProps) {
       onPointerLeave={handlePointerLeave}
       className="relative"
     >
-      {/* 3D Layered Dark-Studio Portrait Stage */}
-      <div className="relative h-[264px] w-full overflow-hidden bg-[#111010]">
-        {/* Layer 0: Subtle warm copper-amber cyclorama rim light */}
+      {/* 3D Layered Dark-Studio Portrait Stage (head, shoulders & tattooed arms) */}
+      <div className="relative h-[256px] w-full overflow-hidden bg-[#111010]">
+        {/* Layer 0: Subtle warm copper-amber studio rim light */}
         <div
           ref={rimLayerRef}
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-6 opacity-80"
+          className="pointer-events-none absolute -inset-6 opacity-75"
           style={{
             background:
-              'radial-gradient(62% 58% at 50% 30%, rgba(234, 106, 32, 0.2) 0%, rgba(224, 168, 140, 0.08) 42%, transparent 74%)',
+              'radial-gradient(60% 56% at 50% 28%, rgba(234, 106, 32, 0.16) 0%, rgba(224, 168, 140, 0.06) 44%, transparent 74%)',
           }}
         />
 
-        {/* Layer 1: High-res Studio Portrait (full head headroom + tattooed shoulders) */}
+        {/* Layer 1: Wide Studio Portrait framing face, shoulders, torso & tattooed forearms */}
         <div
           ref={portraitLayerRef}
           className="absolute inset-0 will-change-transform"
-          style={{ transformOrigin: '50% 35%' }}
+          style={{ transformOrigin: '50% 36%' }}
         >
           <ResilientImage
             src={BRAND_PROFILE.heroPortraitUrl}
             alt="André Lima — Tatuador premiado em Bertioga/SP"
             loading="eager"
-            className="w-full h-full object-cover object-[50%_5%]"
+            className="w-full h-full object-cover object-[50%_14%]"
           />
         </div>
 
@@ -140,40 +135,17 @@ export function HeroStage3D({ onOpenAwardGuide }: HeroStage3DProps) {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(17,16,16,0.06) 0%, rgba(17,16,16,0.18) 48%, rgba(17,16,16,0.84) 82%, #111010 100%)',
+              'linear-gradient(180deg, rgba(17,16,16,0.04) 0%, rgba(17,16,16,0.08) 56%, rgba(17,16,16,0.78) 86%, #111010 100%)',
           }}
         />
-
-        {/* Subtle 1º Lugar Award Pill in Top Corner */}
-        {onOpenAwardGuide && (
-          <button
-            type="button"
-            onClick={onOpenAwardGuide}
-            data-testid="hero-award-pill"
-            className="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full bg-[#141211]/82 border border-[#E0A88C]/30 px-2.5 py-1 text-[10.5px] font-semibold text-[#F2C18D] shadow-[0_6px_18px_rgba(0,0,0,0.48)] backdrop-blur-sm tactile-press hover:border-[#EA6A20]/60"
-          >
-            <Award className="w-3 h-3 text-[#EA6A20] shrink-0" />
-            <span>1º Lugar 2026</span>
-          </button>
-        )}
       </div>
 
-      {/* Layer 2: Floating Transparent Molten-Gold Official Lettering Crest + Identity */}
-      <div className="px-4 -mt-14 relative z-10 text-center">
-        <div
-          ref={emblemLayerRef}
-          className="mx-auto max-w-[238px] h-[68px] flex items-center justify-center will-change-transform"
-          style={{ transformStyle: 'preserve-3d' }}
-        >
-          <ResilientImage
-            src={BRAND_PROFILE.goldLogoUrl}
-            alt="Logotipo oficial André Lima Tattoo Studio"
-            loading="eager"
-            className="h-full w-auto max-w-full object-contain drop-shadow-[0_8px_22px_rgba(0,0,0,0.88)]"
-          />
-        </div>
-
-        <h1 className="font-display text-[22px] font-bold tracking-tight text-[#F6F2EC] mt-1">
+      {/* Layer 2: Clean Typographic Identity (zero logo, zero floating badge) */}
+      <div
+        ref={identityLayerRef}
+        className="px-4 -mt-5 relative z-10 text-center will-change-transform"
+      >
+        <h1 className="font-display text-[23px] font-bold tracking-tight text-[#F6F2EC] leading-tight">
           {BRAND_PROFILE.brandName}
         </h1>
         <p className="text-[12.5px] text-[#C6BDB5] mt-0.5">
