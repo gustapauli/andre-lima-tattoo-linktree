@@ -4,18 +4,29 @@ import { ResilientImage } from './ResilientImage';
 
 interface GlidingTattooStrip3DProps {
   items: CuratedHighlightItem[];
-  onSelectIndex: (index: number) => void;
+  onSelectItemId: (itemId: string) => void;
+  arcLimit?: number;
 }
 
 const CARD_WIDTH = 166;
 const GLIDE_SPEED = 0.064; // cards per second (~15.6s per card, calm editorial rhythm)
 const ARC_RADIUS = 440;
 
-export function GlidingTattooStrip3D({ items, onSelectIndex }: GlidingTattooStrip3DProps) {
+export function GlidingTattooStrip3D({
+  items,
+  onSelectItemId,
+  arcLimit = 16,
+}: GlidingTattooStrip3DProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const veilRefs = useRef<(HTMLDivElement | null)[]>([]);
   const rimRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  // Cap 3D arc DOM nodes to keep GPU compositing buttery 60fps even with 54+ catalog items
+  const arcSourceItems = useMemo(
+    () => (items.length > arcLimit ? items.slice(0, arcLimit) : items),
+    [items, arcLimit]
+  );
 
   const progressRef = useRef(0);
   const velocityRef = useRef(0);
@@ -60,16 +71,16 @@ export function GlidingTattooStrip3D({ items, onSelectIndex }: GlidingTattooStri
     axisLocked: null,
   });
 
-  const shouldArc = items.length >= 3 && !prefersReducedMotion;
+  const shouldArc = arcSourceItems.length >= 3 && !prefersReducedMotion;
 
   // Duplicate only for 3-4 item sets so the 3D arc wrap threshold stays offscreen
   const virtualItems = useMemo(() => {
-    if (!shouldArc) return items;
-    if (items.length <= 4) {
-      return [...items, ...items];
+    if (!shouldArc) return arcSourceItems;
+    if (arcSourceItems.length <= 4) {
+      return [...arcSourceItems, ...arcSourceItems];
     }
-    return items;
-  }, [items, shouldArc]);
+    return arcSourceItems;
+  }, [arcSourceItems, shouldArc]);
 
   const totalSlots = virtualItems.length;
 
@@ -130,7 +141,7 @@ export function GlidingTattooStrip3D({ items, onSelectIndex }: GlidingTattooStri
     veilRefs.current = veilRefs.current.slice(0, totalSlots);
     rimRefs.current = rimRefs.current.slice(0, totalSlots);
     updateCards();
-  }, [items, totalSlots, updateCards]);
+  }, [arcSourceItems, totalSlots, updateCards]);
 
   // GPU hygiene: pause rAF cleanly when off-screen or tab hidden
   useEffect(() => {
@@ -274,15 +285,15 @@ export function GlidingTattooStrip3D({ items, onSelectIndex }: GlidingTattooStri
     }
   };
 
-  if (items.length <= 2) {
+  if (arcSourceItems.length <= 2) {
     return (
       <div className="grid grid-cols-2 gap-2.5">
-        {items.map((item, idx) => (
+        {arcSourceItems.map((item) => (
           <button
             key={item.id}
             type="button"
             data-testid={`highlight-card-${item.id}`}
-            onClick={() => onSelectIndex(idx)}
+            onClick={() => onSelectItemId(item.id)}
             className="group atelier-card rounded-[14px] overflow-hidden text-left tactile-press"
           >
             <div className="h-[202px] w-full overflow-hidden bg-[#131110]">
@@ -308,13 +319,13 @@ export function GlidingTattooStrip3D({ items, onSelectIndex }: GlidingTattooStri
 
   if (prefersReducedMotion) {
     return (
-      <div className="flex gap-2.5 overflow-x-auto scrollbar-none snap-x -mx-4 px-4 pb-1">
-        {items.map((item, idx) => (
+      <div className="flex gap-2.5 overflow-x-auto scrollbar-none snap-x -mx-4 px-4 lg:mx-0 lg:px-0 pb-1">
+        {arcSourceItems.map((item, idx) => (
           <button
             key={item.id}
             type="button"
             data-testid={`highlight-card-${item.id}`}
-            onClick={() => onSelectIndex(idx)}
+            onClick={() => onSelectItemId(item.id)}
             style={{ width: `${CARD_WIDTH}px` }}
             className="group shrink-0 snap-start atelier-card rounded-[14px] overflow-hidden text-left tactile-press"
           >
@@ -356,14 +367,13 @@ export function GlidingTattooStrip3D({ items, onSelectIndex }: GlidingTattooStri
         isHoveredRef.current = false;
       }}
       style={{ perspective: '1120px', perspectiveOrigin: '50% 50%' }}
-      className="relative -mx-4 h-[268px] overflow-hidden select-none cursor-grab active:cursor-grabbing touch-pan-y flex items-center justify-center my-0.5"
+      className="relative -mx-4 lg:mx-0 h-[268px] lg:h-[296px] lg:rounded-[18px] lg:border lg:border-[#E0A88C]/10 lg:bg-[#0D0C0C]/65 overflow-hidden select-none cursor-grab active:cursor-grabbing touch-pan-y flex items-center justify-center my-0.5"
     >
       {/* Subtle warm obsidian canvas edge fade masks */}
-      <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-9 z-50 bg-gradient-to-r from-[#111010] to-transparent" />
-      <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-9 z-50 bg-gradient-to-l from-[#111010] to-transparent" />
+      <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-9 lg:w-20 z-50 bg-gradient-to-r from-[#111010] lg:from-[#0D0C0C] to-transparent" />
+      <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-9 lg:w-20 z-50 bg-gradient-to-l from-[#111010] lg:from-[#0D0C0C] to-transparent" />
 
       {virtualItems.map((item, idx) => {
-        const realIndex = idx % items.length;
         return (
           <button
             key={`${item.id}-${idx}`}
@@ -371,10 +381,10 @@ export function GlidingTattooStrip3D({ items, onSelectIndex }: GlidingTattooStri
               cardRefs.current[idx] = el;
             }}
             type="button"
-            data-testid={idx < items.length ? `highlight-card-${item.id}` : undefined}
+            data-testid={idx < arcSourceItems.length ? `highlight-card-${item.id}` : undefined}
             onClick={() => {
               if (dragRef.current.hasMoved) return;
-              onSelectIndex(realIndex);
+              onSelectItemId(item.id);
             }}
             style={{
               position: 'absolute',

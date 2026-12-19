@@ -38,7 +38,8 @@ export function HeroStage3D() {
       cur.px += (tgt.px - cur.px) * 0.1;
       cur.py += (tgt.py - cur.py) * 0.1;
 
-      const scrollShift = scrollOffsetRef.current;
+      const isDesktop = window.innerWidth >= 1024;
+      const scrollShift = isDesktop ? 0 : scrollOffsetRef.current;
 
       if (rimLayerRef.current) {
         rimLayerRef.current.style.transform = `translate3d(${-cur.px * 10}px, ${-cur.py * 8 + scrollShift * 0.08}px, 0)`;
@@ -103,7 +104,7 @@ export function HeroStage3D() {
       className="relative"
     >
       {/* 3D Layered Dark-Studio Portrait Stage (head, shoulders & tattooed arms) */}
-      <div className="relative h-[256px] w-full overflow-hidden bg-[#111010]">
+      <div className="relative h-[256px] lg:h-[268px] w-full overflow-hidden bg-[#111010] lg:rounded-t-[24px]">
         {/* Layer 0: Subtle warm copper-amber studio rim light */}
         <div
           ref={rimLayerRef}
