@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   BRAND_PROFILE,
+  DEFAULT_WHATSAPP_MESSAGE,
   WHATSAPP_CHANNELS,
   CURATED_HIGHLIGHTS,
   REELS_SHOWCASE,
@@ -48,7 +49,11 @@ describe('André Lima Tattoo Linktree Domain Logic', () => {
       );
     }
 
-    assert.equal(buildWhatsAppUrl(), 'https://wa.me/5513997553946');
+    assert.equal(
+      buildWhatsAppUrl(),
+      `https://wa.me/5513997553946?text=${encodeURIComponent(DEFAULT_WHATSAPP_MESSAGE)}`
+    );
+    assert.ok(decodeURIComponent(buildWhatsAppUrl()).includes('Vim pelo seu link'));
     assert.equal(buildWhatsAppUrl('Orçamento'), 'https://wa.me/5513997553946?text=Or%C3%A7amento');
   });
 

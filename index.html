@@ -2,35 +2,205 @@
 <html lang="pt-BR" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
     <meta name="theme-color" content="#111010" />
-    <title>André Lima Tattoo — Realismo, Black &amp; Grey, Colorido &amp; Coberturas · Bertioga/SP</title>
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="André Lima Tattoo" />
+
+    <title>André Lima Tattoo — Estúdio de Tatuagem em Bertioga/SP | Realismo, Black &amp; Grey &amp; Coberturas</title>
     <meta
       name="description"
-      content="Tatuador premiado em 1º lugar (Melhores do Ano 2026) no Centro de Bertioga/SP. Nota 4,9 ★ no Google (72 avaliações). Realismo, Black & Grey, Colorido, Coberturas e Tatuagens Femininas. Orçamentos via WhatsApp (13) 99755-3946."
+      content="Tatuador premiado em 1º lugar (Melhores do Ano 2026) no Centro de Bertioga/SP. Nota 4,9 ★ no Google (72 avaliações). Catálogo com 54 tatuagens reais: Realismo, Black & Grey, Colorido, Coberturas (cover-up), Femininas e Religiosas. Orçamentos via WhatsApp (13) 99755-3946."
     />
+    <meta
+      name="keywords"
+      content="tatuagem Bertioga, tatuador Bertioga, André Lima Tattoo, estúdio de tatuagem Centro Bertioga, realismo preto e cinza, black and grey, cobertura de tatuagem, cover-up Bertioga, tatuagem feminina Bertioga, tatuagem colorida, fechamento de braço, tatuagem religiosa, fineline Bertioga"
+    />
+    <meta name="author" content="André Lima Tattoo" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+
+    <!-- Local SEO & Geo Coordinates (Centro, Bertioga - SP) -->
+    <meta name="geo.region" content="BR-SP" />
+    <meta name="geo.placename" content="Bertioga" />
+    <meta name="geo.position" content="-23.8449611;-46.1387586" />
+    <meta name="ICBM" content="-23.8449611, -46.1387586" />
+
+    <!-- Open Graph / WhatsApp / Instagram Sharing -->
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="André Lima Tattoo" />
     <meta property="og:title" content="André Lima Tattoo — Tatuador Premiado 1º Lugar · Bertioga/SP" />
     <meta
       property="og:description"
-      content="Portfólio de Realismo, Black & Grey, Colorido, Coberturas e Femininas, bastidores em vídeo e orçamento guiado via WhatsApp (13) 99755-3946."
+      content="Catálogo com 54 tatuagens reais (Realismo, Black & Grey, Colorido, Coberturas e Femininas), bastidores em vídeo e orçamento guiado via WhatsApp (13) 99755-3946."
     />
-    <meta property="og:type" content="website" />
     <meta property="og:image" content="/images/andre-lima-portrait.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1440" />
     <meta property="og:image:height" content="1032" />
     <meta
       property="og:image:alt"
       content="André Lima Tattoo — Estúdio de tatuagem no Centro de Bertioga/SP"
     />
+
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="André Lima Tattoo — Estúdio de Tatuagem em Bertioga/SP" />
+    <meta
+      name="twitter:description"
+      content="Realismo, Black & Grey, Colorido, Coberturas e Femininas no Centro de Bertioga/SP. Nota 4,9 ★ no Google (72 avaliações). Orçamento no WhatsApp."
+    />
     <meta name="twitter:image" content="/images/andre-lima-portrait.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="André Lima — Tatuador premiado em 1º lugar em Bertioga/SP"
+    />
+
+    <!-- Icons & PWA Manifest -->
     <link rel="icon" type="image/jpeg" href="/images/logo-perfil-andre.jpg" />
+    <link rel="apple-touch-icon" href="/images/logo-perfil-andre.jpg" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Structured Data (Schema.org JSON-LD: TattooParlor + FAQPage) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TattooParlor",
+            "name": "André Lima Tattoo",
+            "alternateName": "@andre_lima_tattoo",
+            "description": "Estúdio de tatuagem premiado em 1º lugar (Melhores do Ano 2026) no Centro de Bertioga/SP. Especializado em Realismo, Black & Grey, Colorido, Coberturas (cover-up), Tatuagens Femininas e Religiosas.",
+            "image": "/images/andre-lima-portrait.jpg",
+            "logo": "/images/logo-perfil-andre.jpg",
+            "telephone": "+5513997553946",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "R. Luiz Pereira de Campos, 281 A - Centro",
+              "addressLocality": "Bertioga",
+              "addressRegion": "SP",
+              "postalCode": "11250-117",
+              "addressCountry": "BR"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": -23.8449611,
+              "longitude": -46.1387586
+            },
+            "hasMap": "https://www.google.com/maps/place/Andr%C3%A9+Lima+Tattoo/@-23.8449611,-46.1387586,17z/data=!3m1!4b1!4m6!3m5!1s0x94cdfdf8074aa397:0xb66d3507a9151af7!8m2!3d-23.8449611!4d-46.1387586!16s%2Fg%2F11gjxkw833?hl=pt-BR",
+            "areaServed": [
+              { "@type": "City", "name": "Bertioga" },
+              { "@type": "AdministrativeArea", "name": "Baixada Santista" }
+            ],
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "09:00",
+                "closes": "20:00"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Saturday",
+                "opens": "09:00",
+                "closes": "17:00"
+              }
+            ],
+            "award": "1º Lugar — Melhores do Ano 2026 (Alfa Pesquisas, Bertioga/SP)",
+            "sameAs": [
+              "https://www.instagram.com/andre_lima_tattoo/",
+              "https://www.threads.net/@andre_lima_tattoo",
+              "https://www.google.com/maps/place/Andr%C3%A9+Lima+Tattoo/@-23.8449611,-46.1387586,17z/data=!3m1!4b1!4m6!3m5!1s0x94cdfdf8074aa397:0xb66d3507a9151af7!8m2!3d-23.8449611!4d-46.1387586!16s%2Fg%2F11gjxkw833?hl=pt-BR"
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Estilos de Tatuagem",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Realismo & Black & Grey" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cobertura de Tatuagem (Cover-up)" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tatuagens Femininas, Florais & Fineline" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tatuagens Coloridas & Orientais" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tatuagens Religiosas & Fechamentos" } }
+              ]
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "telephone": "+5513997553946",
+              "availableLanguage": "Portuguese",
+              "url": "https://wa.me/5513997553946"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Como funciona o orçamento? Existe tabela fixa?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Não há tabela fixa. Cada projeto é avaliado individualmente no WhatsApp de acordo com o estilo, região do corpo, tamanho aproximado em centímetros e referência visual."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "O André Lima faz cobertura (cover-up) de tatuagem antiga?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim! Coberturas são uma das especialidades do estúdio. Basta enviar uma foto bem iluminada da tatuagem atual no WhatsApp para avaliarmos o melhor desenho e proporção."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Posso ajustar o desenho ou mudar o local do decalque na hora?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Com certeza. Na sua sessão você fica totalmente à vontade para alterar detalhes do desenho, testar posições do decalque, pedir pausas, tomar café/água e colocar sua playlist."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Quais estilos são tatuados no estúdio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Realismo, Black & Grey (Preto e Branco), Colorido, Coberturas, Tatuagens Femininas delicadas/florais, Ornamentais, Orientais e Religiosas."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Onde fica o estúdio e qual o horário de atendimento?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "R. Luiz Pereira de Campos, 281 A — Centro, Bertioga/SP. Atendimento de segunda a sexta das 09h às 20h e sábado das 09h às 17h (fechado aos domingos; feriados sob confirmação)."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-[#090808] text-[#F6F2EC] antialiased selection:bg-[#EA6A20]/30 selection:text-[#F6F2EC]">
     <div id="root"></div>

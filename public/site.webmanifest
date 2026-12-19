@@ -1,0 +1,18 @@
+{
+  "name": "André Lima Tattoo — Bertioga/SP",
+  "short_name": "André Lima Tattoo",
+  "description": "Tatuador premiado em 1º lugar em Bertioga/SP. Catálogo de Realismo, Black & Grey, Colorido, Coberturas e Femininas.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090808",
+  "theme_color": "#111010",
+  "icons": [
+    {
+      "src": "/images/logo-perfil-andre.jpg",
+      "sizes": "150x150",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

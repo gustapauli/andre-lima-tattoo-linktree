@@ -286,7 +286,7 @@ export function QuoteBuilderSheet({
               value={customNotes}
               onChange={(e) => setCustomNotes(e.target.value)}
               placeholder="Ex: Quero preto e cinza sombreado, preferência no sábado..."
-              className="w-full rounded-[10px] bg-[#0B0A0A] border border-white/12 px-3 py-2.5 text-[13px] text-[#F6F2EC] placeholder:text-[#746B64] focus:outline-none focus:border-[#EA6A20]"
+              className="w-full rounded-[10px] bg-[#0B0A0A] border border-white/12 px-3 py-2.5 text-[16px] sm:text-[13px] text-[#F6F2EC] placeholder:text-[#746B64] focus:outline-none focus:border-[#EA6A20]"
             />
           </div>
 

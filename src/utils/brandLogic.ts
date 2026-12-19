@@ -1339,12 +1339,14 @@ export const QUOTE_SIZE_RANGES: string[] = [
   'Fechamento / Grande porte',
 ];
 
+export const DEFAULT_WHATSAPP_MESSAGE =
+  'Olá André! Vim pelo seu link e gostaria de saber mais informações sobre orçamento e agendamento.';
+
 export function buildWhatsAppUrl(message?: string): string {
   const channel = WHATSAPP_CHANNELS[0];
-  if (!message || !message.trim()) {
-    return channel.waDirectUrl;
-  }
-  return `${channel.waDirectUrl}?text=${encodeURIComponent(message.trim())}`;
+  const resolvedMessage =
+    message && message.trim() ? message.trim() : DEFAULT_WHATSAPP_MESSAGE;
+  return `${channel.waDirectUrl}?text=${encodeURIComponent(resolvedMessage)}`;
 }
 
 export function buildContextWhatsAppUrl(item: CuratedHighlightItem): string {

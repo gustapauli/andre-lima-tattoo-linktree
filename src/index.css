@@ -35,6 +35,9 @@
     background-color: var(--atelier-outer);
     color: var(--ink-primary);
     scroll-behavior: smooth;
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -42,6 +45,7 @@
     background-color: var(--atelier-outer);
     color: var(--ink-primary);
     overflow-x: hidden;
+    touch-action: manipulation;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
