@@ -195,6 +195,19 @@ export const LOOKBOOK_FILTERS: LookbookFilterTab[] = [
 
 export const CURATED_HIGHLIGHTS: CuratedHighlightItem[] = [
   {
+    id: 'cristo-olho-azul-mao',
+    title: 'Cristo Olho Azul, Calvário & Sagrado Coração',
+    shortTitle: 'Cristo & Coração',
+    subtitle: 'Fechamento de antebraço até a mão com olhar azul intenso, três cruzes e Sagrado Coração em Black & Grey.',
+    categoryTag: 'Religiosa P&B',
+    filterTags: ['fe', 'realismo'],
+    imageSrc: '/images/destaque-56-cristo-olho-azul-mao.webp',
+    imageObjectPosition: '50% 42%',
+    guideModalTarget: 'realismo',
+    whatsappPrompt:
+      'Olá André! Vi a tattoo de Cristo com Olho Azul, Cruzes e Sagrado Coração na mão e gostaria de pedir um orçamento.',
+  },
+  {
     id: 'onca-realismo-ombro',
     title: 'Onça Realismo Black & Grey no Ombro',
     shortTitle: 'Onça Realismo',
@@ -1353,9 +1366,30 @@ export function buildContextWhatsAppUrl(item: CuratedHighlightItem): string {
   return buildWhatsAppUrl(item.whatsappPrompt);
 }
 
+// Deterministic eclectic shuffle for "Todos" so styles always appear mixed & organic
+// while keeping the first hero featured piece anchored cleanly up front.
+function buildMixedTodosOrder(items: CuratedHighlightItem[]): CuratedHighlightItem[] {
+  if (items.length <= 2) return items;
+  const first = items[0];
+  const rest = items.slice(1);
+  // Deterministic LCG seeded by length so SSR/tests/browser order stays stable
+  let seed = 1337 + rest.length * 97;
+  const nextRand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  for (let i = rest.length - 1; i > 0; i--) {
+    const j = Math.floor(nextRand() * (i + 1));
+    [rest[i], rest[j]] = [rest[j], rest[i]];
+  }
+  return [first, ...rest];
+}
+
+const MIXED_TODOS_HIGHLIGHTS = buildMixedTodosOrder(CURATED_HIGHLIGHTS);
+
 export function filterHighlights(filterKey: LookbookFilterKey): CuratedHighlightItem[] {
   if (filterKey === 'todos') {
-    return CURATED_HIGHLIGHTS;
+    return MIXED_TODOS_HIGHLIGHTS;
   }
   return CURATED_HIGHLIGHTS.filter((item) => item.filterTags.includes(filterKey));
 }

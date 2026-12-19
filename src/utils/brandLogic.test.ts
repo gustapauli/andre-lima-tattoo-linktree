@@ -37,9 +37,11 @@ describe('André Lima Tattoo Linktree Domain Logic', () => {
   });
 
   it('routes every portfolio work and quote strictly to official WhatsApp 5513997553946', () => {
-    assert.equal(CURATED_HIGHLIGHTS.length, 54);
+    assert.equal(CURATED_HIGHLIGHTS.length, 55);
     const uniqueImgs = new Set(CURATED_HIGHLIGHTS.map((h) => h.imageSrc));
     assert.equal(uniqueImgs.size, CURATED_HIGHLIGHTS.length);
+    assert.equal(filterHighlights('todos')[0].id, 'cristo-olho-azul-mao');
+    assert.equal(filterHighlights('todos').length, 55);
 
     for (const item of CURATED_HIGHLIGHTS) {
       const url = buildContextWhatsAppUrl(item);

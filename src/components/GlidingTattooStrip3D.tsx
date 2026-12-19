@@ -5,28 +5,19 @@ import { ResilientImage } from './ResilientImage';
 interface GlidingTattooStrip3DProps {
   items: CuratedHighlightItem[];
   onSelectItemId: (itemId: string) => void;
-  arcLimit?: number;
 }
 
 const CARD_WIDTH = 166;
-const GLIDE_SPEED = 0.064; // cards per second (~15.6s per card, calm editorial rhythm)
+const GLIDE_SPEED = 0.068; // calm continuous gallery rotation
 const ARC_RADIUS = 440;
+const HYDRATE_WINDOW = 5; // hydrate img src lazily when within 5 slots of center
 
-export function GlidingTattooStrip3D({
-  items,
-  onSelectItemId,
-  arcLimit = 16,
-}: GlidingTattooStrip3DProps) {
+export function GlidingTattooStrip3D({ items, onSelectItemId }: GlidingTattooStrip3DProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const veilRefs = useRef<(HTMLDivElement | null)[]>([]);
   const rimRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  // Cap 3D arc DOM nodes to keep GPU compositing buttery 60fps even with 54+ catalog items
-  const arcSourceItems = useMemo(
-    () => (items.length > arcLimit ? items.slice(0, arcLimit) : items),
-    [items, arcLimit]
-  );
+  const hydratedSetRef = useRef<Set<number>>(new Set());
 
   const progressRef = useRef(0);
   const velocityRef = useRef(0);
@@ -71,18 +62,28 @@ export function GlidingTattooStrip3D({
     axisLocked: null,
   });
 
-  const shouldArc = arcSourceItems.length >= 3 && !prefersReducedMotion;
+  const shouldArc = items.length >= 3 && !prefersReducedMotion;
 
   // Duplicate only for 3-4 item sets so the 3D arc wrap threshold stays offscreen
   const virtualItems = useMemo(() => {
-    if (!shouldArc) return arcSourceItems;
-    if (arcSourceItems.length <= 4) {
-      return [...arcSourceItems, ...arcSourceItems];
+    if (!shouldArc) return items;
+    if (items.length <= 4) {
+      return [...items, ...items];
     }
-    return arcSourceItems;
-  }, [arcSourceItems, shouldArc]);
+    return items;
+  }, [items, shouldArc]);
 
   const totalSlots = virtualItems.length;
+
+  const hydrateCardImage = useCallback((idx: number, el: HTMLButtonElement) => {
+    if (hydratedSetRef.current.has(idx)) return;
+    const img = el.querySelector('img[data-src]') as HTMLImageElement | null;
+    if (img && img.dataset.src) {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+      hydratedSetRef.current.add(idx);
+    }
+  }, []);
 
   const updateCards = useCallback(() => {
     if (totalSlots <= 0) return;
@@ -96,6 +97,12 @@ export function GlidingTattooStrip3D({
       if (diff > totalSlots / 2) diff -= totalSlots;
 
       const absDiff = Math.abs(diff);
+
+      // Stream upcoming images smoothly just before they curve into view
+      if (absDiff <= HYDRATE_WINDOW) {
+        hydrateCardImage(i, el);
+      }
+
       if (absDiff > 2.45) {
         el.style.opacity = '0';
         el.style.pointerEvents = 'none';
@@ -118,30 +125,29 @@ export function GlidingTattooStrip3D({
       el.style.zIndex = String(Math.round(50 - absDiff * 10));
       el.style.transform = `translate3d(${x.toFixed(2)}px, 0px, ${z.toFixed(2)}px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX}deg) scale(${scale.toFixed(4)})`;
 
-      // Dynamic gallery spotlight depth veil (0 at center focal card, deeper shadow on wings)
       const veil = veilRefs.current[i];
       if (veil) {
         const depthDarken = Math.min(0.48, Math.max(0, absDiff * 0.24));
         veil.style.opacity = depthDarken.toFixed(3);
       }
 
-      // Warm copper rim highlight on center-focused artwork
       const rim = rimRefs.current[i];
       if (rim) {
         const focusGlow = Math.max(0, 1 - absDiff * 1.45);
         rim.style.opacity = focusGlow.toFixed(3);
       }
     }
-  }, [totalSlots]);
+  }, [totalSlots, hydrateCardImage]);
 
   useEffect(() => {
     progressRef.current = 0;
     velocityRef.current = 0;
+    hydratedSetRef.current = new Set();
     cardRefs.current = cardRefs.current.slice(0, totalSlots);
     veilRefs.current = veilRefs.current.slice(0, totalSlots);
     rimRefs.current = rimRefs.current.slice(0, totalSlots);
     updateCards();
-  }, [arcSourceItems, totalSlots, updateCards]);
+  }, [items, totalSlots, updateCards]);
 
   // GPU hygiene: pause rAF cleanly when off-screen or tab hidden
   useEffect(() => {
@@ -173,7 +179,6 @@ export function GlidingTattooStrip3D({
 
       if (isInViewportRef.current && isTabVisibleRef.current) {
         if (!isInteractingRef.current) {
-          // Carry release inertia with smooth exponential friction damping
           if (Math.abs(velocityRef.current) > 0.006) {
             progressRef.current =
               (((progressRef.current + velocityRef.current * dt) % totalSlots) + totalSlots) %
@@ -255,7 +260,7 @@ export function GlidingTattooStrip3D({
     const now = performance.now();
     const dt = Math.max(8, now - state.lastTime) / 1000;
     const instantVel = -(e.clientX - state.lastX) / 138 / dt;
-    velocityRef.current = Math.max(-4.2, Math.min(4.2, instantVel * 0.55 + velocityRef.current * 0.45));
+    velocityRef.current = Math.max(-4.8, Math.min(4.8, instantVel * 0.55 + velocityRef.current * 0.45));
     state.lastX = e.clientX;
     state.lastTime = now;
 
@@ -285,10 +290,10 @@ export function GlidingTattooStrip3D({
     }
   };
 
-  if (arcSourceItems.length <= 2) {
+  if (items.length <= 2) {
     return (
       <div className="grid grid-cols-2 gap-2.5">
-        {arcSourceItems.map((item) => (
+        {items.map((item) => (
           <button
             key={item.id}
             type="button"
@@ -320,7 +325,7 @@ export function GlidingTattooStrip3D({
   if (prefersReducedMotion) {
     return (
       <div className="flex gap-2.5 overflow-x-auto scrollbar-none snap-x -mx-4 px-4 lg:mx-0 lg:px-0 pb-1">
-        {arcSourceItems.map((item, idx) => (
+        {items.map((item, idx) => (
           <button
             key={item.id}
             type="button"
@@ -374,6 +379,7 @@ export function GlidingTattooStrip3D({
       <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-9 lg:w-20 z-50 bg-gradient-to-l from-[#111010] lg:from-[#0D0C0C] to-transparent" />
 
       {virtualItems.map((item, idx) => {
+        const isInitialWindow = idx <= HYDRATE_WINDOW || idx >= totalSlots - 4;
         return (
           <button
             key={`${item.id}-${idx}`}
@@ -381,7 +387,7 @@ export function GlidingTattooStrip3D({
               cardRefs.current[idx] = el;
             }}
             type="button"
-            data-testid={idx < arcSourceItems.length ? `highlight-card-${item.id}` : undefined}
+            data-testid={idx < items.length ? `highlight-card-${item.id}` : undefined}
             onClick={() => {
               if (dragRef.current.hasMoved) return;
               onSelectItemId(item.id);
@@ -410,15 +416,27 @@ export function GlidingTattooStrip3D({
             />
 
             <div className="relative h-[198px] w-full overflow-hidden bg-[#131110] pointer-events-none">
-              <ResilientImage
-                src={item.imageSrc}
-                alt={item.title}
-                loading={idx < 6 ? 'eager' : 'lazy'}
-                draggable={false}
-                style={{ objectPosition: item.imageObjectPosition ?? '50% 36%' }}
-                className="w-full h-full object-cover hover-zoom-img"
-              />
-              {/* Ambient depth shadow veil for side wing cards */}
+              {isInitialWindow ? (
+                <ResilientImage
+                  src={item.imageSrc}
+                  alt={item.title}
+                  loading="eager"
+                  draggable={false}
+                  style={{ objectPosition: item.imageObjectPosition ?? '50% 36%' }}
+                  className="w-full h-full object-cover hover-zoom-img"
+                />
+              ) : (
+                <img
+                  data-src={item.imageSrc}
+                  alt={item.title}
+                  decoding="async"
+                  draggable={false}
+                  referrerPolicy="no-referrer"
+                  style={{ objectPosition: item.imageObjectPosition ?? '50% 36%' }}
+                  className="w-full h-full object-cover hover-zoom-img"
+                />
+              )}
+
               <div
                 ref={(el) => {
                   veilRefs.current[idx] = el;
