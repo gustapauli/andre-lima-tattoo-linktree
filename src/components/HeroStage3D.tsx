@@ -103,8 +103,8 @@ export function HeroStage3D() {
       onPointerLeave={handlePointerLeave}
       className="relative"
     >
-      {/* 3D Layered Dark-Studio Portrait Stage (head, shoulders & tattooed arms) */}
-      <div className="relative h-[256px] lg:h-[268px] w-full overflow-hidden bg-[#111010] lg:rounded-t-[24px]">
+      {/* 3D Layered Dark-Studio Portrait Stage (André Lima + Prêmio Melhores do Ano 2026) */}
+      <div className="relative h-[370px] sm:h-[390px] lg:h-[356px] w-full overflow-hidden bg-[#111010] lg:rounded-t-[24px]">
         {/* Layer 0: Subtle warm copper-amber studio rim light */}
         <div
           ref={rimLayerRef}
@@ -116,7 +116,7 @@ export function HeroStage3D() {
           }}
         />
 
-        {/* Layer 1: Wide Studio Portrait framing face, shoulders, torso & tattooed forearms */}
+        {/* Layer 1: Centered Studio Portrait framing André Lima, trophy star & 2026 award plaque */}
         <div
           ref={portraitLayerRef}
           className="absolute inset-0 will-change-transform"
@@ -124,9 +124,9 @@ export function HeroStage3D() {
         >
           <ResilientImage
             src={BRAND_PROFILE.heroPortraitUrl}
-            alt="André Lima — Tatuador premiado em Bertioga/SP"
+            alt="André Lima — Tatuador premiado em 1º lugar Melhores do Ano 2026 em Bertioga/SP"
             loading="eager"
-            className="w-full h-full object-cover object-[50%_14%]"
+            className="w-full h-full object-cover object-[50%_18%]"
           />
         </div>
 
@@ -136,7 +136,7 @@ export function HeroStage3D() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(17,16,16,0.04) 0%, rgba(17,16,16,0.08) 56%, rgba(17,16,16,0.78) 86%, #111010 100%)',
+              'linear-gradient(180deg, rgba(17,16,16,0.04) 0%, rgba(17,16,16,0.06) 66%, rgba(17,16,16,0.74) 88%, #111010 100%)',
           }}
         />
       </div>
