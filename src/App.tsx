@@ -42,6 +42,24 @@ import { QuoteBuilderSheet } from './components/QuoteBuilderSheet';
 import { PortfolioLightboxModal } from './components/PortfolioLightboxModal';
 import { StudioGuidesSheet } from './components/StudioGuidesSheet';
 import { CinemaReelModal } from './components/CinemaReelModal';
+import { DesktopStudioExperience } from './components/DesktopStudioExperience';
+
+function useIsDesktop(): boolean {
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => setIsDesktop(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return isDesktop;
+}
 
 interface QuoteModalState {
   service: QuoteServiceType;
@@ -98,6 +116,7 @@ const STUDIO_SPECIALTY_TILES: StudioSpecialtyTile[] = [
 ];
 
 export default function App() {
+  const isDesktop = useIsDesktop();
   const [lookbookFilter, setLookbookFilter] = useState<LookbookFilterKey>('todos');
   const [showAllReels, setShowAllReels] = useState<boolean>(false);
   const [showAllFaqs, setShowAllFaqs] = useState<boolean>(false);
@@ -148,6 +167,7 @@ export default function App() {
     (lightboxIndex !== null && filteredHighlights.length > 0);
 
   useEffect(() => {
+    if (isDesktop) return;
     const vid = spotlightVideoRef.current;
     if (!vid) return;
     vid.muted = true;
@@ -155,7 +175,7 @@ export default function App() {
     vid.play().catch(() => {
       // Fallbacks safely to poster if autoplay policy restricts playback
     });
-  }, []);
+  }, [isDesktop]);
 
   useEffect(() => {
     if (!isAnyModalOpen) return;
@@ -236,7 +256,20 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#090808] text-[#F6F2EC] flex justify-center">
+      {isDesktop ? (
+        <DesktopStudioExperience
+          lookbookFilter={lookbookFilter}
+          onChangeFilter={setLookbookFilter}
+          filteredHighlights={filteredHighlights}
+          activeFilterLabel={activeFilterLabel}
+          studioStatus={studioStatus}
+          onOpenQuote={(service, styleLabel) => setQuoteModal({ service, styleLabel })}
+          onOpenLightboxIndex={(idx) => setLightboxIndex(idx)}
+          onOpenGuideModal={(id) => setActiveGuideModal(id)}
+          onOpenReel={(reel) => setActiveReel(reel)}
+        />
+      ) : (
+        <div className="min-h-screen bg-[#090808] text-[#F6F2EC] flex justify-center">
         {/* Mobile: exact max-w-[436px] shell | Desktop (lg+): editorial 2-column studio layout */}
         <div className="w-full max-w-[436px] lg:max-w-[1260px] xl:max-w-[1340px] atelier-shell lg:bg-none lg:bg-transparent min-h-screen pb-8 lg:pb-14 sm:border-x sm:border-[#E0A88C]/[0.08] lg:border-0 lg:px-8 lg:py-8 lg:grid lg:grid-cols-[372px_minmax(0,1fr)] xl:grid-cols-[392px_minmax(0,1fr)] lg:gap-8 xl:gap-10 lg:items-start">
           {/* LEFT RAIL (Sticky artist card on desktop, natural top of flow on mobile) */}
@@ -689,6 +722,8 @@ export default function App() {
             </section>
           </main>
         </div>
+        </div>
+      )}
 
         {/* INTERACTIVE SHEETS & LIGHTBOX */}
         <AnimatePresence mode="wait">
@@ -735,7 +770,6 @@ export default function App() {
             />
           ) : null}
         </AnimatePresence>
-      </div>
     </MotionConfig>
   );
 }
