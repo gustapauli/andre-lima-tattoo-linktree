@@ -64,7 +64,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!images/|videos/|assets/|robots\\.txt|sitemap\\.xml|llms\\.txt|site\\.webmanifest).*)",
+      "source": "/((?!images/|videos/|assets/|robots\\.txt|sitemap\\.xml|llms\\.txt|site\\.webmanifest|google[a-z0-9]+\\.html).*)",
       "destination": "/"
     }
   ]
